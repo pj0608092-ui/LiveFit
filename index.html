@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiveFit - Estilo de vida saludable</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dark-mode.css" id="theme-style" disabled>
+    <link rel="manifest" href="manifest.json">
+    <!-- Iconos para la aplicación -->
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="images/icon-192x192.png">
+    <!-- Registro del Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('js/service-worker.js')
+                    .then(registration => {
+                        console.log('Service Worker registrado con éxito:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Error al registrar el Service Worker:', error);
+                    });
+            });
+        }
+    </script>
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Cabecera de la aplicación -->
+        <header class="app-header">
+            <h1>LiveFit</h1>
+            <div class="header-controls">
+                <button id="theme-toggle" aria-label="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Contenido principal -->
+        <main class="main-content">
+            <!-- Pantalla de inicio (visible por defecto) -->
+            <section id="home-screen" class="screen active">
+                <h2>Recomendaciones del día</h2>
+                <div class="weather-info">
+                    <div class="weather-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="weather-details">
+                        <p class="weather-temp">Cargando clima...</p>
+                        <p class="weather-desc">Obteniendo información...</p>
+                    </div>
+                </div>
+
+                <div class="recommendation-card">
+                    <h3>Ejercicio recomendado</h3>
+                    <div class="exercise-info">
+                        <p><strong>Nombre:</strong> <span id="exercise-name">Caminata al aire libre</span></p>
+                        <p><strong>Duración:</strong> <span id="exercise-duration">30 minutos</span></p>
+                        <p><strong>Intensidad:</strong> <span id="exercise-intensity">Moderada</span></p>
+                        <button class="btn primary-btn" id="view-routine-btn">
+                            <i class="fas fa-play-circle"></i> Ver rutina
+                        </button>
+                    </div>
+                </div>
+
+                <div class="notification-card">
+                    <h3>Recordatorios</h3>
+                    <div class="notification-list">
+                        <div class="notification-item">
+                            <i class="fas fa-glass-water"></i>
+                            <p>Recuerda hidratarte regularmente</p>
+                        </div>
+                        <div class="notification-item">
+                            <i class="fas fa-person-walking"></i>
+                            <p>Muévete cada hora para mantenerte activo</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pantalla de ejercicios -->
+            <section id="exercises-screen" class="screen">
+                <h2>Ejercicios según el clima</h2>
+                <div class="weather-exercises">
+                    <div class="exercise-category sunny" id="sunny-exercises">
+                        <h3><i class="fas fa-sun"></i> Clima soleado</h3>
+                        <div class="exercise-list">
+                            <div class="exercise-item">
+                                <h4>Correr al aire libre</h4>
+                                <p>30-40 minutos - Intensidad media-alta</p>
+                                <button class="btn secondary-btn">Ver rutina</button>
+                            </div>
+                            <div class="exercise-item">
+                                <h4>Caminar al aire libre</h4>
+                                <p>30 minutos - Intensidad baja</p>
+                                <button class="btn secondary-btn">Ver rutina</button>
+                            </div>
+                            <div class="exercise-item">
+                                <h4>Ciclismo</h4>
+                                <p>45-60 minutos - Intensidad media</p>
+                                <button class="btn secondary-btn">Ver rutina</button>
+                            </div>
+                            <div class="exercise-item">
+                                <h4>Fútbol</h4>
+                                <p>60-90 minutos - Intensidad alta</p>
+                                <button class="btn secondary-btn">Ver rutina</button>
+                            </div>
+                            <div class="exercise-item">
+                                <h4>Handball</h4>
+                                <p>60 minutos - Intensidad alta</p>
+                                <button class="btn secondary-btn">Ver rutina</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-category rainy" id="rainy-exercises">
+                        <h3><i class="fas fa-cloud-rain"></i> Clima lluvioso</h3>
+                        <div class="exercise-list">
+                            <div class="exercise-item">
+                                <h4>Estiramientos en casa</h4>
+                                <p>20-25 minutos - Intensidad baja</p>
+                                <button class="btn secondary-btn">Ver rutina</button>
+                            </div>
+                            <div class="exercise-item">
+                                <h4>Entrenamiento funcional en casa</h4>
+                                <p>25-30 minutos - Intensidad media</p>
+                                <button class="btn secondary-btn">Ver rutina</button>
+                            </div>
+                            <div class="exercise-item">
+                                <h4>Yoga en casa</h4>
+                                <p>20 minutos - Intensidad baja</p>
+                                <button class="btn secondary-btn">Ver rutina</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exercise-category cold" id="cold-exercises">
+                        <h3><i class="fas fa-snowflake"></i> Clima frío</h3>
+                        <div class="exercise-list">
+                            <div class="exercise-item">
+                                <h4>Calentamiento en casa</h4>
+                                <p>10 minutos - Intensidad media</p>
+                                <button class="btn secondary-btn">Ver rutina</button>
+                            </div>
+                            <div class="exercise-item">
+                                <h4>Ejercicios de movilidad</h4>
+                                <p>15 minutos - Intensidad baja</p>
+                                <button class="btn secondary-btn">Ver rutina</button>
+                            </div>
+                            <div class="exercise-item">
+                                <h4>Cardio bajo techo</h4>
+                                <p>20 minutos - Intensidad alta</p>
+                                <button class="btn secondary-btn">Ver rutina</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pantalla de hidratación -->
+            <section id="hydration-screen" class="screen">
+                <h2>Control de hidratación</h2>
+                <div class="hydration-tracker">
+                    <div class="water-counter">
+                        <h3>Vasos de agua hoy</h3>
+                        <div class="counter-controls">
+                            <button class="btn counter-btn" id="decrease-water">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span id="water-count">0</span>
+                            <button class="btn counter-btn" id="increase-water">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="progress-container">
+                        <h3>Progreso diario</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="hydration-progress"></div>
+                        </div>
+                        <p class="progress-text">0 de 8 vasos</p>
+                    </div>
+
+                    <div class="hydration-tips">
+                        <h3>Consejos de hidratación</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Bebe un vaso de agua al despertar</li>
+                            <li><i class="fas fa-check"></i> Lleva una botella de agua contigo</li>
+                            <li><i class="fas fa-check"></i> Establece recordatorios regulares</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pantalla de dietas -->
+            <section id="diet-screen" class="screen">
+                <h2>Plan de alimentación semanal</h2>
+                <div class="diet-controls">
+                    <button class="btn primary-btn" id="add-recipe-btn">
+                        <i class="fas fa-plus"></i> Agregar mi receta
+                    </button>
+                </div>
+
+                <div class="weekly-plan">
+                    <div class="day-selector">
+                        <button class="day-btn active" data-day="lunes">Lun</button>
+                        <button class="day-btn" data-day="martes">Mar</button>
+                        <button class="day-btn" data-day="miercoles">Mié</button>
+                        <button class="day-btn" data-day="jueves">Jue</button>
+                        <button class="day-btn" data-day="viernes">Vie</button>
+                        <button class="day-btn" data-day="sabado">Sáb</button>
+                        <button class="day-btn" data-day="domingo">Dom</button>
+                    </div>
+
+                    <div class="meals-container">
+                        <!-- Las tarjetas de comida se generarán dinámicamente desde diet.js -->
+                    </div>
+
+                    <div class="nutrition-tips">
+                        <h3>Consejo nutricional del día</h3>
+                        <p><i class="fas fa-leaf"></i> Consume más frutas y verduras de temporada para aprovechar sus nutrientes.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pantalla de estadísticas -->
+            <section id="stats-screen" class="screen">
+                <h2>Estadísticas semanales</h2>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3>Actividad física</h3>
+                        <div class="chart-container">
+                            <canvas id="activity-chart"></canvas>
+                        </div>
+                        <p>Total: <span id="total-activity">120</span> minutos</p>
+                        <button class="btn secondary-btn">Ver detalles</button>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Hidratación</h3>
+                        <div class="chart-container">
+                            <canvas id="hydration-chart"></canvas>
+                        </div>
+                        <p>Total: <span id="total-hydration">32</span> vasos</p>
+                        <button class="btn secondary-btn">Ver detalles</button>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Alimentación saludable</h3>
+                        <div class="chart-container">
+                            <canvas id="diet-chart"></canvas>
+                        </div>
+                        <p>Cumplimiento: <span id="diet-compliance">85</span>%</p>
+                        <button class="btn secondary-btn">Ver detalles</button>
+                    </div>
+                </div>
+
+                <div class="achievements-section">
+                    <h3>Logros de la semana</h3>
+                    <div class="achievements-container">
+                        <div class="achievement-item">
+                            <i class="fas fa-medal"></i>
+                            <p>5 días activos consecutivos</p>
+                        </div>
+                        <div class="achievement-item">
+                            <i class="fas fa-trophy"></i>
+                            <p>Meta de hidratación cumplida</p>
+                        </div>
+                        <div class="achievement-item locked">
+                            <i class="fas fa-lock"></i>
+                            <p>7 días de alimentación saludable</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Barra de navegación -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-screen="home-screen">
+                <i class="fas fa-home"></i>
+                <span>Inicio</span>
+            </button>
+            <button class="nav-btn" data-screen="exercises-screen">
+                <i class="fas fa-dumbbell"></i>
+                <span>Ejercicios</span>
+            </button>
+            <button class="nav-btn" data-screen="hydration-screen">
+                <i class="fas fa-glass-water"></i>
+                <span>Hidratación</span>
+            </button>
+            <button class="nav-btn" data-screen="diet-screen">
+                <i class="fas fa-utensils"></i>
+                <span>Dietas</span>
+            </button>
+            <button class="nav-btn" data-screen="stats-screen">
+                <i class="fas fa-chart-simple"></i>
+                <span>Estadísticas</span>
+            </button>
+        </nav>
+
+        <!-- Modales -->
+        <div class="modal" id="routine-modal">
+            <div class="modal-content modal-content-large">
+                <div class="modal-header">
+                    <h3>Rutina de ejercicio completa</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="routine-details">
+                        <h4 id="modal-exercise-name">Caminata al aire libre</h4>
+                        <p id="modal-exercise-description">Una caminata de ritmo moderado al aire libre para mejorar la circulación y el estado de ánimo.</p>
+                        
+                        <div class="routine-images">
+                            <div class="routine-image">
+                                <img src="images/ejercicio1.svg" alt="Estiramiento inicial">
+                                <p>Estiramiento inicial</p>
+                            </div>
+                            <div class="routine-image">
+                                <img src="images/ejercicio2.svg" alt="Cardio principal">
+                                <p>Cardio principal</p>
+                            </div>
+                            <div class="routine-image">
+                                <img src="images/ejercicio3.svg" alt="Ejercicio de fuerza">
+                                <p>Ejercicio de fuerza</p>
+                            </div>
+                        </div>
+                        
+                        <h5>Rutina completa:</h5>
+                        <ol class="routine-steps">
+                            <li><strong>Calentamiento (5-10 minutos):</strong>
+                                <ul>
+                                    <li>Estiramientos suaves de todo el cuerpo</li>
+                                    <li>Rotación de articulaciones</li>
+                                    <li>Marcha suave en el lugar</li>
+                                </ul>
+                            </li>
+                            <li><strong>Fase principal (20-30 minutos):</strong>
+                                <ul>
+                                    <li>Caminar a ritmo moderado durante 10 minutos</li>
+                                    <li>Aumentar el ritmo durante 5 minutos</li>
+                                    <li>Incluir 3 series de 10 sentadillas</li>
+                                    <li>Realizar 2 series de 10 estocadas por pierna</li>
+                                    <li>Caminar a ritmo moderado durante 5-10 minutos adicionales</li>
+                                </ul>
+                            </li>
+                            <li><strong>Enfriamiento (5 minutos):</strong>
+                                <ul>
+                                    <li>Caminata lenta para reducir el ritmo cardíaco</li>
+                                    <li>Estiramientos finales para mejorar la flexibilidad</li>
+                                    <li>Respiraciones profundas para relajación</li>
+                                </ul>
+                            </li>
+                        </ol>
+                        
+                        <h5>Beneficios:</h5>
+                        <ul class="routine-benefits">
+                            <li>Mejora la salud cardiovascular</li>
+                            <li>Reduce el estrés y mejora el estado de ánimo</li>
+                            <li>Aumenta la energía y resistencia</li>
+                            <li>Fortalece músculos y articulaciones</li>
+                            <li>Ayuda a mantener un peso saludable</li>
+                            <li>Mejora la calidad del sueño</li>
+                        </ul>
+                        
+                        <div class="routine-tips">
+                            <h5>Consejos adicionales:</h5>
+                            <ul>
+                                <li>Mantén una postura adecuada durante toda la rutina</li>
+                                <li>Hidrátate antes, durante y después del ejercicio</li>
+                                <li>Usa calzado adecuado para evitar lesiones</li>
+                                <li>Ajusta la intensidad según tu condición física</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="recipe-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Receta</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="recipe-details">
+                        <h4 id="modal-recipe-name">Avena con frutas y nueces</h4>
+                        
+                        <div class="recipe-image">
+                            <img src="images/comida1.svg" alt="Comida saludable">
+                        </div>
+                        
+                        <h5>Ingredientes:</h5>
+                        <ul class="recipe-ingredients">
+                            <!-- Los ingredientes se cargarán dinámicamente -->
+                        </ul>
+                        
+                        <h5>Preparación:</h5>
+                        <ol class="recipe-steps">
+                            <!-- Los pasos se cargarán dinámicamente -->
+                        </ol>
+                        
+                        <div class="nutrition-info">
+                            <h5>Información nutricional:</h5>
+                            <p>Calorías: 350 | Proteínas: 12g | Carbohidratos: 45g | Grasas saludables: 14g</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="add-recipe-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Agregar nueva receta</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="recipe-form">
+                        <div class="form-group">
+                            <label for="recipe-name">Nombre de la receta:</label>
+                            <input type="text" id="recipe-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="recipe-meal-type">Tipo de comida:</label>
+                            <select id="recipe-meal-type" required>
+                                <option value="desayuno">Desayuno</option>
+                                <option value="almuerzo">Almuerzo</option>
+                                <option value="merienda">Merienda</option>
+                                <option value="cena">Cena</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="recipe-ingredients">Ingredientes (uno por línea):</label>
+                            <textarea id="recipe-ingredients" rows="5" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="recipe-instructions">Instrucciones de preparación:</label>
+                            <textarea id="recipe-instructions" rows="5" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="recipe-day">Día de la semana:</label>
+                            <select id="recipe-day" required>
+                                <option value="lunes">Lunes</option>
+                                <option value="martes">Martes</option>
+                                <option value="miercoles">Miércoles</option>
+                                <option value="jueves">Jueves</option>
+                                <option value="viernes">Viernes</option>
+                                <option value="sabado">Sábado</option>
+                                <option value="domingo">Domingo</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn primary-btn">Guardar receta</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notificaciones -->
+        <div class="notification-container" id="notification-container"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/weather.js"></script>
+    <script src="js/inactivity.js"></script>
+    <script src="js/hydration.js"></script>
+    <script src="js/diet.js"></script>
+    <script src="js/statistics.js"></script>
+    <script src="js/achievements.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
